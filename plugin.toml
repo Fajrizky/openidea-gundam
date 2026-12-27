@@ -1,18 +1,14 @@
 # Gundam — data-only theme plugin (no wasm, no capabilities).
 id = "fajrizky.gundam"
 name = "Gundam"
-version = "0.2.1"
-description = "Two themes inspired by the RX-78-2 Gundam: Gundam Dark and Gundam Light. Complete UI + editor scheme palettes with red, blue and yellow accents."
+version = "0.2.2"
+description = "A light theme inspired by the RX-78-2 Gundam, with a coordinated UI palette, editor scheme, and original line-art background."
 authors = ["Fajri"]
 license = "MIT"
 homepage = "https://github.com/Fajrizky/openidea-gundam"
-change-notes = "0.2.1 — refine the Gundam palettes and add right-anchored line-art backgrounds."
+change-notes = "0.2.2 — focus the plugin on Gundam Light."
 categories = ["themes"]
 engines.openidea = "^1.0"
-
-[[contributes.themes]]
-path = "themes/gundam.theme.json"
-editor-scheme = "themes/gundam.scheme.json"
 
 [[contributes.themes]]
 path = "themes/gundam-light.theme.json"
