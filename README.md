@@ -8,9 +8,13 @@ No WebAssembly, no capabilities, no permissions: the package is manifest + JSON.
 
 ## Preview
 
-| Gundam Light | Gundam Dark |
-| --- | --- |
-| ![Gundam Light preview](images/preview-light.svg) | ![Gundam Dark preview](images/preview-dark.svg) |
+### Gundam Light
+
+![Gundam Light](images/preview-light.png)
+
+### Gundam Dark
+
+![Gundam Dark](images/preview-dark.png)
 
 ## Install
 
