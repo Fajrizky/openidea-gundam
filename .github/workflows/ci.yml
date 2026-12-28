@@ -53,4 +53,12 @@ jobs:
           for svg_path in sorted(Path("images").glob("*.svg")):
               ET.fromstring(svg_path.read_text(encoding="utf-8"))
               print(f"OK svg: {svg_path} ({svg_path.stat().st_size} bytes)")
+
+          for loc_path in sorted(Path("locales").glob("*.json")):
+              data = json.loads(loc_path.read_text(encoding="utf-8"))
+              assert isinstance(data, dict), f"{loc_path} must be a JSON object"
+              for k, v in data.items():
+                  assert isinstance(k, str) and k, f"Invalid key in {loc_path}"
+                  assert isinstance(v, str) and v, f"Invalid value for key {k!r} in {loc_path}"
+              print(f"OK locale: {loc_path} ({len(data)} entries)")
           EOF
