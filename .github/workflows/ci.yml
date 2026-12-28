@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate manifest, themes, schemes, and SVGs
+      - name: Validate manifest, themes, schemes, SVGs, and locales
         run: |
           python3 - <<'EOF'
           import json
@@ -39,16 +39,23 @@ jobs:
 
           themes = manifest.get("contributes", {}).get("themes", [])
           assert len(themes) >= 2, "Expected at least 2 themes"
-          for entry in themes:
-              assert Path(entry["path"]).is_file(), f"Missing theme file: {entry['path']}"
-              assert Path(entry["editor-scheme"]).is_file(), f"Missing scheme file: {entry['editor-scheme']}"
 
-          for kind in ("theme", "scheme"):
-              light = json.loads(Path(f"themes/gundam-light.{kind}.json").read_text(encoding="utf-8"))
-              dark = json.loads(Path(f"themes/gundam-dark.{kind}.json").read_text(encoding="utf-8"))
-              lk, dk = set(light["tokens"]), set(dark["tokens"])
-              assert lk == dk, f"{kind} token mismatch: missing={lk - dk} extra={dk - lk}"
-              print(f"OK {kind}: {len(dk)} tokens match 100%")
+          ref_theme_keys = set(json.loads(Path("themes/gundam-light.theme.json").read_text(encoding="utf-8"))["tokens"])
+          ref_scheme_keys = set(json.loads(Path("themes/gundam-light.scheme.json").read_text(encoding="utf-8"))["tokens"])
+
+          for entry in themes:
+              tp = Path(entry["path"])
+              sp = Path(entry["editor-scheme"])
+              assert tp.is_file(), f"Missing theme file: {tp}"
+              assert sp.is_file(), f"Missing scheme file: {sp}"
+              t_data = json.loads(tp.read_text(encoding="utf-8"))
+              s_data = json.loads(sp.read_text(encoding="utf-8"))
+              bg = t_data.get("backgroundImage", {}).get("path")
+              if bg:
+                  assert Path(bg).is_file(), f"Missing background image: {bg}"
+              assert set(t_data["tokens"]) == ref_theme_keys, f"{tp} token mismatch"
+              assert set(s_data["tokens"]) == ref_scheme_keys, f"{sp} token mismatch"
+              print(f"OK pair: {tp.name} ({len(t_data['tokens'])}) / {sp.name} ({len(s_data['tokens'])})")
 
           for svg_path in sorted(Path("images").glob("*.svg")):
               ET.fromstring(svg_path.read_text(encoding="utf-8"))

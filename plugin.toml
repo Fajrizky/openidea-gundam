@@ -1,14 +1,14 @@
 # Gundam — data-only theme plugin (no wasm, no capabilities).
 id = "fajrizky.gundam"
 name = "Gundam"
-version = "0.2.4"
-description = "Light and dark themes inspired by the RX-78-2 Gundam, with coordinated UI palettes, editor schemes, and original line-art backgrounds."
+version = "0.3.0"
+description = "A Gundam theme collection inspired by RX-78-2 (Light & Dark), Char's Zaku II, and Gundam Mk-II Titans, with coordinated UI palettes, editor schemes, and original line-art backgrounds."
 authors = ["Fajri"]
 icon = "images/gundam-icon.svg"
 icon-dark = "images/gundam-icon-dark.svg"
 license = "MIT"
 homepage = "https://github.com/Fajrizky/openidea-gundam"
-change-notes = "0.2.4: add dark-mode plugin icon, optimize line-art SVGs, differentiate green/blue terminal and VCS colors, and add README previews."
+change-notes = "0.3.0: add Char's Zaku II and Gundam Mk-II Titans dark themes."
 categories = ["themes"]
 engines.openidea = "^1.2"
 
@@ -19,3 +19,11 @@ editor-scheme = "themes/gundam-light.scheme.json"
 [[contributes.themes]]
 path = "themes/gundam-dark.theme.json"
 editor-scheme = "themes/gundam-dark.scheme.json"
+
+[[contributes.themes]]
+path = "themes/gundam-zaku.theme.json"
+editor-scheme = "themes/gundam-zaku.scheme.json"
+
+[[contributes.themes]]
+path = "themes/gundam-titans.theme.json"
+editor-scheme = "themes/gundam-titans.scheme.json"

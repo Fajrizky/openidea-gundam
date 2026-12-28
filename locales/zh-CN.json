@@ -1,4 +1,4 @@
 {
-  "Light and dark themes inspired by the RX-78-2 Gundam, with coordinated UI palettes, editor schemes, and original line-art backgrounds.": "灵感来自 RX-78-2 高达的浅色与深色主题，配有协调的 UI 配色、编辑器方案和原创线稿背景。",
-  "0.2.4: add dark-mode plugin icon, optimize line-art SVGs, differentiate green/blue terminal and VCS colors, and add README previews.": "0.2.4: 新增深色模式插件图标，优化线稿 SVG，区分终端与 VCS 中的绿色和蓝色，并添加 README 预览图。"
+  "A Gundam theme collection inspired by RX-78-2 (Light & Dark), Char's Zaku II, and Gundam Mk-II Titans, with coordinated UI palettes, editor schemes, and original line-art backgrounds.": "灵感来自 RX-78-2（浅色与深色）、夏亚专用扎古 II 与高达 Mk-II（提坦斯）的主题合集，配有协调的 UI 配色、编辑器方案和原创线稿背景。",
+  "0.3.0: add Char's Zaku II and Gundam Mk-II Titans dark themes.": "0.3.0: 新增夏亚专用扎古 II 与高达 Mk-II（提坦斯）深色主题。"
 }

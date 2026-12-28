@@ -1,4 +1,4 @@
 {
-  "Light and dark themes inspired by the RX-78-2 Gundam, with coordinated UI palettes, editor schemes, and original line-art backgrounds.": "RX-78-2ガンダムに着想を得たライト＆ダークテーマ。統一されたUIパレット、エディタ配色、オリジナルの線画背景を備えています。",
-  "0.2.4: add dark-mode plugin icon, optimize line-art SVGs, differentiate green/blue terminal and VCS colors, and add README previews.": "0.2.4: ダークモード用プラグインアイコンを追加し、線画SVGを最適化。ターミナルとVCSの緑/青の色を明確に分離し、READMEプレビューを追加しました。"
+  "A Gundam theme collection inspired by RX-78-2 (Light & Dark), Char's Zaku II, and Gundam Mk-II Titans, with coordinated UI palettes, editor schemes, and original line-art backgrounds.": "RX-78-2（ライト＆ダーク）、シャア専用ザクII、ガンダムMk-II（ティターンズ仕様）に着想を得たテーマコレクション。統一されたUIパレット、エディタ配色、オリジナルの線画背景を備えています。",
+  "0.3.0: add Char's Zaku II and Gundam Mk-II Titans dark themes.": "0.3.0: シャア専用ザクIIとガンダムMk-II（ティターンズ仕様）のダークテーマを追加しました。"
 }
