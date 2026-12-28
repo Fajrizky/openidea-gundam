@@ -2,9 +2,15 @@
 
 A data-only **Gundam Light** and **Gundam Dark** theme plugin for [OpenIDEA](https://github.com/l0ng-ai/openidea).
 Its palettes take restrained cues from RX-78-2 white armour, blue frame, red trim,
-and yellow vents across the UI and editor.
+yellow vents, and green camera sensors across the UI, editor, and terminal.
 
 No WebAssembly, no capabilities, no permissions: the package is manifest + JSON.
+
+## Preview
+
+| Gundam Light | Gundam Dark |
+| --- | --- |
+| ![Gundam Light preview](images/preview-light.svg) | ![Gundam Dark preview](images/preview-dark.svg) |
 
 ## Install
 
@@ -25,7 +31,7 @@ theme defaults.
 
 ```
 plugin.toml                     manifest (id fajrizky.gundam, API ^1.2, 2 themes)
-themes/                         theme JSON + editor-scheme JSON
-images/                         original right-anchored line art
+themes/                         theme JSON + editor-scheme JSON (light & dark)
+images/                         original right-anchored line art, icons & previews
+.github/workflows/ci.yml        manifest, token parity, and SVG validation
 ```
-EOF

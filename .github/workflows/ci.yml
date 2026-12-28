@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate manifest, themes, schemes, and SVGs
+        run: |
+          python3 - <<'EOF'
+          import json
+          import tomllib
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          manifest = tomllib.loads(Path("plugin.toml").read_text(encoding="utf-8"))
+          assert manifest["id"] == "fajrizky.gundam"
+          assert manifest["version"], "Missing version"
+
+          for key in ("icon", "icon-dark"):
+              if key in manifest:
+                  icon_path = Path(manifest[key])
+                  assert icon_path.is_file(), f"Missing {key}: {icon_path}"
+                  raw = icon_path.read_bytes()
+                  assert len(raw) <= 16384, f"{icon_path} exceeds 16 KiB ({len(raw)} bytes)"
+                  text = raw.decode("utf-8")
+                  assert "<script" not in text.lower(), f"Forbidden <script> in {icon_path}"
+                  assert "<foreignobject" not in text.lower(), f"Forbidden <foreignObject> in {icon_path}"
+                  ET.fromstring(text)
+                  print(f"OK {key}: {icon_path} ({len(raw)} bytes)")
+
+          themes = manifest.get("contributes", {}).get("themes", [])
+          assert len(themes) >= 2, "Expected at least 2 themes"
+          for entry in themes:
+              assert Path(entry["path"]).is_file(), f"Missing theme file: {entry['path']}"
+              assert Path(entry["editor-scheme"]).is_file(), f"Missing scheme file: {entry['editor-scheme']}"
+
+          for kind in ("theme", "scheme"):
+              light = json.loads(Path(f"themes/gundam-light.{kind}.json").read_text(encoding="utf-8"))
+              dark = json.loads(Path(f"themes/gundam-dark.{kind}.json").read_text(encoding="utf-8"))
+              lk, dk = set(light["tokens"]), set(dark["tokens"])
+              assert lk == dk, f"{kind} token mismatch: missing={lk - dk} extra={dk - lk}"
+              print(f"OK {kind}: {len(dk)} tokens match 100%")
+
+          for svg_path in sorted(Path("images").glob("*.svg")):
+              ET.fromstring(svg_path.read_text(encoding="utf-8"))
+              print(f"OK svg: {svg_path} ({svg_path.stat().st_size} bytes)")
+          EOF
